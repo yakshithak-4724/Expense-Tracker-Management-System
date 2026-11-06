@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yakshitha's Personal Expense Tracker Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Yakshitha's Personal Expense Tracker</h1>
+    <p>Personal Expense Tracker Management System</p>
+</header>
+
+<main>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+        <button class="active" onclick="showPage('homePage', this)">Dashboard</button>
+        <button onclick="showPage('addPage', this)">Add Transaction</button>
+        <button onclick="showPage('categoryPage', this)">Categories</button>
+        <button onclick="showPage('budgetPage', this)">Budgets</button>
+        <button onclick="showPage('transactionPage', this)">Transactions</button>
+        <button onclick="showPage('reportPage', this)">Reports</button>
+    </nav>
+
+    <!-- DASHBOARD -->
+    <section id="homePage" class="page">
+
+        <h2>Dashboard</h2>
+
+        <div class="summary">
+
+            <div class="summary-card income-card">
+                <h3>Total Income</h3>
+                <p id="totalIncome">₹0.00</p>
+            </div>
+
+            <div class="summary-card expense-card">
+                <h3>Total Expenses</h3>
+                <p id="totalExpense">₹0.00</p>
+            </div>
+
+            <div class="summary-card balance-card">
+                <h3>Available Balance</h3>
+                <p id="balance">₹0.00</p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>Recent Transactions</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTransactions"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ADD TRANSACTION -->
+    <section id="addPage" class="page" style="display:none;">
+
+        <h2>Add Transaction</h2>
+
+        <div class="card">
+
+            <form id="transactionForm">
+
+                <label>Transaction Type</label>
+
+                <select id="transactionType" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <label>Category</label>
+
+                <input
+                    type="text"
+                    id="categoryNameForTransaction"
+                    placeholder="Example: Food, Salary"
+                    required
+                >
+
+                <label>Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="amount"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+
+                <label>Description</label>
+
+                <input
+                    type="text"
+                    id="description"
+                    placeholder="Enter description"
+                >
+
+                <label>Date</label>
+
+                <input type="date" id="transactionDate" required>
+
+                <button type="submit">Save Transaction</button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categoryPage" class="page" style="display:none;">
+
+        <h2>Manage Categories</h2>
+
+        <div class="card">
+
+            <form id="categoryForm">
+
+                <label>Category Name</label>
+
+                <input
+                    type="text"
+                    id="categoryName"
+                    placeholder="Enter category name"
+                    required
+                >
+
+                <label>Category Type</label>
+
+                <select id="categoryType" required>
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                </select>
+
+                <button type="submit">Add Category</button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Available Categories</h3>
+
+            <ul id="categoryList"></ul>
+
+        </div>
+
+    </section>
+
+    <!-- BUDGETS -->
+    <section id="budgetPage" class="page" style="display:none;">
+
+        <h2>Monthly Budgets</h2>
+
+        <div class="card">
+
+            <form id="budgetForm">
+
+                <label>Select Expense Category</label>
+
+                <select id="budgetCategory" required></select>
+
+                <label>Monthly Budget Limit (₹)</label>
+
+                <input
+                    type="number"
+                    id="monthlyLimit"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Save Budget</button>
+
+            </form>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Budget Details</h3>
+
+            <div id="budgetList"></div>
+
+        </div>
+
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section id="transactionPage" class="page" style="display:none;">
+
+        <h2>All Transactions</h2>
+
+        <div class="card table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <!-- REPORTS -->
+    <section id="reportPage" class="page" style="display:none;">
+
+        <h2>Expense Reports</h2>
+
+        <div class="card">
+
+            <h3>Expenses vs Remaining Balance</h3>
+
+            <div class="chart-container">
+                <canvas id="expensePieChart"></canvas>
+            </div>
+
+            <div id="chartSummary"></div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Category-wise Expenses</h3>
+
+            <div id="report"></div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Yakshitha's Personal Expense Tracker Management System</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
+
